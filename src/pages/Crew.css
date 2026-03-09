@@ -1,0 +1,105 @@
+.grid-container--crew {
+    --flow-space: 2rem;
+    grid-template-areas:
+        'title'
+        'image'
+        'dots'
+        'content';
+}
+
+.grid-container--crew>.numbered-title {
+    grid-area: title;
+}
+
+.grid-container--crew>picture {
+    grid-area: image;
+    max-width: 60%;
+    border-bottom: 1px solid hsl(var(--clr-white) / .1);
+}
+
+.grid-container--crew>.dot-indicators {
+    grid-area: dots;
+}
+
+.grid-container--crew>.crew-info {
+    grid-area: content;
+}
+
+.crew-info h2 {
+    color: hsl(var(--clr-white) / .5);
+}
+
+.dot-indicators {
+    --gap: 1rem;
+}
+
+.dot-indicators>* {
+    cursor: pointer;
+    border: 0;
+    border-radius: 50%;
+    aspect-ratio: 1;
+    padding: .5rem;
+    background-color: hsl(var(--clr-white) / .17);
+}
+
+.dot-indicators>*:hover,
+.dot-indicators>*:focus {
+    background-color: hsl(var(--clr-white) / .5);
+}
+
+.dot-indicators>[aria-selected="true"] {
+    background-color: hsl(var(--clr-white) / 1);
+}
+
+@media (min-width: 35rem) {
+    .grid-container--crew {
+        padding-bottom: 0;
+        grid-template-areas:
+            'title'
+            'content'
+            'dots'
+            'image';
+    }
+}
+
+@media (min-width: 45rem) {
+    .grid-container--crew {
+        justify-items: start;
+        grid-template-columns: minmax(1rem, 1fr) minmax(0, 40rem) minmax(0, 40rem) minmax(1rem, 1fr);
+        grid-template-areas:
+            '. title title .'
+            '. content image .'
+            '. dots image .';
+    }
+
+    .grid-container--crew>picture {
+        grid-column: span 2;
+        align-self: end;
+        max-width: 90%;
+    }
+
+    .dot-indicators {
+        justify-self: start;
+    }
+}
+
+/* Backgrounds */
+body:has(.grid-container--crew) {
+    background-image: url(/assets/crew/background-crew-mobile.jpg);
+}
+
+@media (min-width: 35rem) {
+    body:has(.grid-container--crew) {
+        background-image: url(/assets/crew/background-crew-tablet.jpg);
+    }
+}
+
+@media (min-width: 45rem) {
+    body:has(.grid-container--crew) {
+        background-image: url(/assets/crew/background-crew-desktop.jpg);
+    }
+}
+
+.flow--space-small {
+    --flow-space: .75rem;
+}

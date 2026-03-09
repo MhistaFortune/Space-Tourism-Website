@@ -1,0 +1,68 @@
+.grid-container--home {
+    padding-bottom: max(6rem, 20vh);
+    align-items: center;
+}
+
+.large-button {
+    font-size: 2rem;
+    position: relative;
+    z-index: 1;
+    display: inline-grid;
+    place-items: center;
+    width: clamp(9.375rem, 15vw, 17.125rem);
+    aspect-ratio: 1;
+    text-decoration: none;
+    border-radius: 50%;
+}
+
+.large-button::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    background: hsl(var(--clr-white) / 0.1);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 500ms linear, transform 750ms ease-in-out;
+}
+
+.large-button:hover::after,
+.large-button:focus::after {
+    opacity: 1;
+    transform: scale(1.5);
+}
+
+@media (min-width: 45rem) {
+    .grid-container--home {
+        padding-bottom: max(6rem, 15vh);
+        align-items: end;
+        grid-template-columns: minmax(1rem, 1fr) repeat(2, minmax(0, 35rem)) minmax(1rem, 1fr);
+    }
+
+    .large-button {
+        justify-self: end;
+    }
+}
+
+body {
+    background-size: cover;
+    background-position: bottom center;
+}
+
+/* Home Background */
+body:has(.grid-container--home) {
+    background-image: url(/assets/home/background-home-mobile.jpg);
+}
+
+@media (min-width: 35rem) {
+    body:has(.grid-container--home) {
+        background-image: url(/assets/home/background-home-tablet.jpg);
+    }
+}
+
+@media (min-width: 45rem) {
+    body:has(.grid-container--home) {
+        background-image: url(/assets/home/background-home-desktop.jpg);
+    }
+}
